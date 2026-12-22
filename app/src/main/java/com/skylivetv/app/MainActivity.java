@@ -75,8 +75,8 @@ public class MainActivity extends Activity {
  // Only one lightweight network lookup at a time. Parse public M3U playlists off the UI thread.
  void discoverSources(final int channel,final int generation,final String reason){
   if(discovering){banner.setText(names.get(channel)+" 正在搜索，请稍候");return;}
-  if(android.os.System.currentTimeMillis()-lastDiscovery<60000){banner.setText(names.get(channel)+" 暂无可用线路，请稍后重试");return;}
-  discovering=true;lastDiscovery=android.os.System.currentTimeMillis();
+  if(System.currentTimeMillis()-lastDiscovery<60000){banner.setText(names.get(channel)+" 暂无可用线路，请稍后重试");return;}
+  discovering=true;lastDiscovery=System.currentTimeMillis();
   new Thread(()->{
    final ArrayList<String> found=new ArrayList<String>();
    String[] catalogs={"https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u","https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn_cctv.m3u"};
