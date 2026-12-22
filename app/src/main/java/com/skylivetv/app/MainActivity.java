@@ -34,6 +34,19 @@ public class MainActivity extends Activity {
  addBackup("湖南卫视","http://120.196.232.43:8088/rrs03.hw.gmcc.net/PLTV/651/224/3221226698/1.m3u8");
  addBackup("河南卫视","https://stream1.freetv.fun/7331faf4032e9de329e2c041cd9fa6f95fad0683ef1937a7bbbb76322856b9eb.m3u8");
 
+ addBackup("CCTV-3","http://74.91.26.218:82/live/cctv3hd.m3u8");
+ addBackup("CCTV-6","http://74.91.26.218:82/live/cctv6hd.m3u8");
+ addBackup("CCTV-7","http://74.91.26.218:82/live/cctv7hd.m3u8");
+ addBackup("CCTV-8","http://74.91.26.218:82/live/cctv8hd.m3u8");
+ addBackup("CCTV-9","http://74.91.26.218:82/live/cctv9hd.m3u8");
+ addBackup("CCTV-10","http://74.91.26.218:82/live/cctv10hd.m3u8");
+ addBackup("CCTV-11","http://74.91.26.218:82/live/cctv11hd.m3u8");
+ addBackup("CCTV-12","http://74.91.26.218:82/live/cctv12hd.m3u8");
+ addBackup("CCTV-13","http://74.91.26.218:82/live/cctv13hd.m3u8");
+ addBackup("CCTV-14","http://74.91.26.218:82/live/cctv14hd.m3u8");
+ addBackup("CCTV-15","http://74.91.26.218:82/live/cctv15hd.m3u8");
+ addBackup("CCTV-16","http://74.91.26.218:82/live/cctv16hd.m3u8");
+ addBackup("CCTV-17","http://74.91.26.218:82/live/cctv17hd.m3u8");
  addBackup("CCTV-3","https://smt.goiptv.us.ci/cctv3hd/playlist.m3u8");
  addBackup("CCTV-5+","https://smt.goiptv.us.ci/cctv5phd/playlist.m3u8");
  addBackup("CCTV-6","https://smt.goiptv.us.ci/cctv6hd/playlist.m3u8");
