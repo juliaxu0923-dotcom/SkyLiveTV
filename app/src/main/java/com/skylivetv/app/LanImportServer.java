@@ -68,7 +68,7 @@ final class LanImportServer {
    String[] parts=request.split(" ");if(parts.length<2)return;
    String method=parts[0],path=parts[1];
    int length=-1;String line;
-   while((line=reader.readLine())!=null&&!line.isEmpty()){
+   while((line=readLine(in))!=null&&!line.isEmpty()){
     int p=line.indexOf(':');if(p<0)continue;
     if(line.substring(0,p).equalsIgnoreCase("Content-Length"))try{length=Integer.parseInt(line.substring(p+1).trim());}catch(Exception ignored){}
    }
