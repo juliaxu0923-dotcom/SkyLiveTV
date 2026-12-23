@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
   discovering=true;lastDiscovery=System.currentTimeMillis();
   new Thread(()->{
    final ArrayList<String> found=new ArrayList<String>();
-   String[] catalogs={"https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u","https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn_cctv.m3u"};
+   String[] catalogs={"https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u","https://iptv-org.github.io/iptv/countries/cn.m3u"};
    String wanted=names.get(channel).split(" ")[0].trim();
    for(String catalog:catalogs){
     if(found.size()>=8)break;
@@ -95,8 +95,14 @@ public class MainActivity extends Activity {
       if(line.startsWith("#EXTINF")){tag=line;}
       else if(line.startsWith("http://")||line.startsWith("https://")){
        String normalized=tag.toUpperCase(java.util.Locale.US).replace(" ","").replace("_","").replace("-","");
-       String key=wanted.toUpperCase(java.util.Locale.US).replace("-","");
-       if(normalized.contains(key)&&!line.contains("127.0.0.1")&&!line.contains("localhost")&&!found.contains(line))found.add(line);
+       String key=wanted.toUpperCase(java.util.Locale.US).replace(" ","").replace("-","");
+       // Match channel numbers exactly: CCTV-1 must not accidentally match CCTV-10/11/13.
+       boolean matches=false;
+       if(key.startsWith("CCTV") && key.length()>4){
+        String number=key.substring(4);
+        matches=normalized.matches(".*CCTV"+java.util.regex.Pattern.quote(number)+"(?![0-9+]).*");
+       }else{matches=normalized.contains(key);}
+       if(matches&&!line.contains("127.0.0.1")&&!line.contains("localhost")&&!found.contains(line))found.add(line);
        tag="";
       }
      }
