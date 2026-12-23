@@ -50,6 +50,11 @@ final class LanImportServer {
   String head="HTTP/1.1 "+status+"\r\nContent-Type: "+type+"; charset=utf-8\r\nContent-Length: "+b.length+"\r\nCache-Control: no-store\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\n\r\n";
   out.write(head.getBytes("UTF-8"));out.write(b);out.flush();
  }
+ private static String readLine(InputStream in)throws IOException{
+  ByteArrayOutputStream b=new ByteArrayOutputStream();int c;
+  while((c=in.read())!=-1){if(c==10)break;if(c!=13)b.write(c);if(b.size()>8192)throw new IOException("Header too long");}
+  return c==-1&&b.size()==0?null:b.toString("ISO-8859-1");
+ }
  private void serve(Socket socket){
   try(Socket s=socket){
    s.setSoTimeout(12000);
@@ -58,8 +63,8 @@ final class LanImportServer {
    byte[] a=peer.getAddress();
    if(!(peer.isSiteLocalAddress()||peer.isLoopbackAddress()))return;
    InputStream in=s.getInputStream();OutputStream out=s.getOutputStream();
-   BufferedReader reader=new BufferedReader(new InputStreamReader(in,"ISO-8859-1"));
-   String request=reader.readLine();if(request==null)return;
+   
+   String request=readLine(in);if(request==null)return;
    String[] parts=request.split(" ");if(parts.length<2)return;
    String method=parts[0],path=parts[1];
    int length=-1;String line;
