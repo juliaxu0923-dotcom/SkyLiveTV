@@ -28,13 +28,13 @@ public class MainActivity extends Activity {
  for(String raw:data.split("\\r?\\n")){
   String line=raw.trim();if(line.isEmpty())continue;
   if(line.startsWith("#EXTINF:")){int comma=line.indexOf(',');if(comma>=0)name=line.substring(comma+1).trim();continue;}
-  if(line.startsWith("http://")||line.startsWith("https://")){m3u.append("#EXTINF:-1,").append(name).append('\\n').append(line).append('\\n');name="频道";continue;}
-  int comma=line.indexOf(',');if(comma>0){String u=line.substring(comma+1).trim();if(u.startsWith("http://")||u.startsWith("https://")){m3u.append("#EXTINF:-1,").append(line.substring(0,comma).trim()).append('\\n').append(u).append('\\n');}}
+  if(line.startsWith("http://")||line.startsWith("https://")){m3u.append("#EXTINF:-1,").append(name).append((char)10).append(line).append((char)10);name="频道";continue;}
+  int comma=line.indexOf(',');if(comma>0){String u=line.substring(comma+1).trim();if(u.startsWith("http://")||u.startsWith("https://")){m3u.append("#EXTINF:-1,").append(line.substring(0,comma).trim()).append((char)10).append(u).append((char)10);}}
  }
  String parsed=m3u.toString();if(parsed.isEmpty()){Toast.makeText(this,"未找到有效直播源",Toast.LENGTH_LONG).show();return;}
  // Persist all imported sources separately, so built-in channels remain intact.
  String old=getPreferences(0).getString("lan_playlist","");
- getPreferences(0).edit().putString("lan_playlist",old+"\\n"+parsed).apply();
+ getPreferences(0).edit().putString("lan_playlist",old+"\n"+parsed).apply();
  parse(parsed);
  Toast.makeText(this,"已追加 "+(names.size()-before)+" 个频道",Toast.LENGTH_LONG).show();
  }
