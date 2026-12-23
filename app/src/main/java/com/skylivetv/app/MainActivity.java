@@ -13,7 +13,7 @@ import com.google.android.exoplayer2.Player;
 import com.google.android.exoplayer2.PlaybackException;
 import com.google.android.exoplayer2.ui.PlayerView;
 public class MainActivity extends Activity {
- PlayerView view; ExoPlayer player; LinearLayout menu; ArrayList<String> names=new ArrayList<>(), urls=new ArrayList<>(); int current=0, sourceAttempt=0; ArrayList<ArrayList<String>> backupUrls=new ArrayList<>(); Runnable stallCheck; int playbackGeneration=0; boolean discovering=false; long lastDiscovery=0; ScrollView scroll; TextView banner; android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper()); Runnable hide=()->{scroll.setVisibility(View.GONE);banner.setVisibility(View.GONE);scroll.requestFocus();};
+ PlayerView view; ExoPlayer player; LinearLayout menu; ArrayList<String> names=new ArrayList<>(), urls=new ArrayList<>(); int current=0, sourceAttempt=0; ArrayList<ArrayList<String>> backupUrls=new ArrayList<>(); Runnable stallCheck; int playbackGeneration=0; boolean discovering=false; long lastDiscovery=0; String lastFailure=""; ScrollView scroll; TextView banner; android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper()); Runnable hide=()->{scroll.setVisibility(View.GONE);banner.setVisibility(View.GONE);scroll.requestFocus();};
  int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
  void style(Button b){b.setAllCaps(false);b.setTextColor(-1);b.setTextSize(16);b.setGravity(Gravity.CENTER_VERTICAL|Gravity.LEFT);b.setPadding(dp(14),0,dp(8),0);android.graphics.drawable.GradientDrawable normal=new android.graphics.drawable.GradientDrawable();normal.setColor(0xff182536);normal.setCornerRadius(dp(8));android.graphics.drawable.GradientDrawable focused=new android.graphics.drawable.GradientDrawable();focused.setColor(0xff1769aa);focused.setCornerRadius(dp(8));android.graphics.drawable.StateListDrawable bg=new android.graphics.drawable.StateListDrawable();bg.addState(new int[]{android.R.attr.state_focused},focused);bg.addState(new int[]{},normal);b.setBackground(bg);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(48));p.setMargins(dp(8),dp(3),dp(8),dp(3));b.setLayoutParams(p);}
  void showMenu(){scroll.setVisibility(View.VISIBLE);handler.removeCallbacks(hide);if(menu.getChildCount()>current+2)menu.getChildAt(current+2).requestFocus();else menu.getChildAt(0).requestFocus();}
@@ -70,16 +70,16 @@ public class MainActivity extends Activity {
  addBackup("浙江卫视","http://112.25.48.68/live/program/live/zjwshd/4000000/mnf.m3u8");
  }
  void scheduleStall(){if(stallCheck!=null)handler.removeCallbacks(stallCheck);final int channel=current,attempt=sourceAttempt;stallCheck=()->{if(current==channel&&sourceAttempt==attempt&&player.getPlaybackState()==Player.STATE_BUFFERING)tryNextSource("缓冲超时");};handler.postDelayed(stallCheck,12000);}
- void tryNextSource(String reason){if(stallCheck!=null)handler.removeCallbacks(stallCheck);if(current<0||current>=backupUrls.size())return;ArrayList<String> backups=backupUrls.get(current);if(sourceAttempt<backups.size()){sourceAttempt++;banner.setText(names.get(current)+" · 切换备用源 "+sourceAttempt+"/"+backups.size());banner.setVisibility(View.VISIBLE);startCurrentSource();}else{handler.removeCallbacks(hide);scroll.setVisibility(View.VISIBLE);banner.setText(names.get(current)+" 正在联网寻找直播源…");banner.setVisibility(View.VISIBLE);discoverSources(current,playbackGeneration,reason);}}
+ void tryNextSource(String reason){lastFailure=reason;android.util.Log.w("NiuBTV","Channel="+names.get(current)+" source="+sourceAttempt+" failed: "+reason);if(stallCheck!=null)handler.removeCallbacks(stallCheck);if(current<0||current>=backupUrls.size())return;ArrayList<String> backups=backupUrls.get(current);if(sourceAttempt<backups.size()){sourceAttempt++;banner.setText(names.get(current)+" · 切换备用源 "+sourceAttempt+"/"+backups.size());banner.setVisibility(View.VISIBLE);startCurrentSource();}else{handler.removeCallbacks(hide);scroll.setVisibility(View.VISIBLE);banner.setText(names.get(current)+" 正在联网寻找直播源…");banner.setVisibility(View.VISIBLE);discoverSources(current,playbackGeneration,reason);}}
 
  // Only one lightweight network lookup at a time. Parse public M3U playlists off the UI thread.
  void discoverSources(final int channel,final int generation,final String reason){
-  if(discovering){banner.setText(names.get(channel)+" 正在搜索，请稍候");return;}
-  if(System.currentTimeMillis()-lastDiscovery<60000){banner.setText(names.get(channel)+" 暂无可用线路，请稍后重试");return;}
+  if(discovering){banner.setText(names.get(channel)+" 正在搜索，请稍候 · "+reason);return;}
+  if(System.currentTimeMillis()-lastDiscovery<60000){banner.setText(names.get(channel)+" 全部线路失败："+reason+"（60秒后可重新搜索）");return;}
   discovering=true;lastDiscovery=System.currentTimeMillis();
   new Thread(()->{
-   final ArrayList<String> found=new ArrayList<String>();
-   String[] catalogs={"https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u","https://iptv-org.github.io/iptv/countries/cn.m3u"};
+   final ArrayList<String> found=new ArrayList<String>();final ArrayList<String> errors=new ArrayList<String>();
+   String[] catalogs={"https://iptv-org.github.io/iptv/countries/cn.m3u","https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u"};
    String wanted=names.get(channel).split(" ")[0].trim();
    for(String catalog:catalogs){
     if(found.size()>=8)break;
@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
     try{
      conn=(java.net.HttpURLConnection)new java.net.URL(catalog).openConnection();
      conn.setConnectTimeout(4500);conn.setReadTimeout(4500);conn.setInstanceFollowRedirects(true);
-     if(conn.getResponseCode()!=200)continue;
+     if(conn.getResponseCode()!=200){errors.add("HTTP "+conn.getResponseCode());continue;}
      BufferedReader reader=new BufferedReader(new InputStreamReader(conn.getInputStream(),"UTF-8"));
      String line,tag="";int count=0;
      while((line=reader.readLine())!=null&&count++<18000&&found.size()<8){
@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
       }
      }
      reader.close();
-    }catch(Exception ignored){}finally{if(conn!=null)conn.disconnect();}
+    }catch(Exception ex){errors.add(ex.getClass().getSimpleName());android.util.Log.w("NiuBTV","Catalog unreachable: "+catalog,ex);}finally{if(conn!=null)conn.disconnect();}
    }
    handler.post(()->{
     discovering=false;
@@ -119,14 +119,14 @@ public class MainActivity extends Activity {
      }
     }
     if(added>0){banner.setText(names.get(channel)+" 找到"+added+"条候选线路，正在尝试");startCurrentSourceFromDiscovery();}
-    else{banner.setText(names.get(channel)+" 暂无新线路："+reason);banner.setVisibility(View.VISIBLE);}
+    else{banner.setText(names.get(channel)+" 无可用新线路："+reason+(errors.isEmpty()?"（列表未匹配）":"（获取列表失败："+errors.get(0)+"）"));banner.setVisibility(View.VISIBLE);}
    });
   }).start();
  }
  void startCurrentSourceFromDiscovery(){
   if(sourceAttempt<backupUrls.get(current).size()){sourceAttempt++;startCurrentSource();}
  }
- void startCurrentSource(){if(stallCheck!=null)handler.removeCallbacks(stallCheck);String url=sourceAttempt==0?urls.get(current):backupUrls.get(current).get(sourceAttempt-1);player.stop();player.clearMediaItems();player.setMediaItem(MediaItem.fromUri(url));player.prepare();player.play();scheduleStall();}
+ void startCurrentSource(){if(stallCheck!=null)handler.removeCallbacks(stallCheck);String url=sourceAttempt==0?urls.get(current):backupUrls.get(current).get(sourceAttempt-1);player.stop();player.clearMediaItems();android.util.Log.i("NiuBTV","Try "+names.get(current)+" source "+sourceAttempt+" host="+Uri.parse(url).getHost());player.setMediaItem(MediaItem.fromUri(url));player.prepare();player.play();scheduleStall();}
  void play(int i){if(i<0||i>=urls.size())return;current=i;playbackGeneration++;sourceAttempt=0;banner.setText(String.format(java.util.Locale.US,"%02d  %s   ·   直播",i+1,names.get(i)));banner.setVisibility(View.VISIBLE);handler.removeCallbacks(hide);scroll.setVisibility(View.GONE);startCurrentSource();}
 
  protected void onActivityResult(int r,int c,Intent d){super.onActivityResult(r,c,d);if(r==1&&c==RESULT_OK&&d!=null){try(InputStream in=getContentResolver().openInputStream(d.getData());ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){out.write(buf,0,n);}String s=out.toString("UTF-8");getPreferences(0).edit().putString("playlist",s).apply();while(menu.getChildCount()>2)menu.removeViewAt(2);names.clear();urls.clear();backupUrls.clear();parse(s);addDefaultBackups();if(!urls.isEmpty())play(0);else Toast.makeText(this,"没有可用频道",0).show();}catch(Exception e){Toast.makeText(this,"导入失败",0).show();}}}
