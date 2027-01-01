@@ -22,9 +22,34 @@ final class VodCatalog {
  static String stamp(long ms){SimpleDateFormat f=new SimpleDateFormat("yyyy-MM-dd HH:mm:ss",Locale.CHINA);f.setTimeZone(TimeZone.getTimeZone("Asia/Shanghai"));return ms<=0?"":f.format(new Date(ms));}
  static String normal(String s){return s.toLowerCase(Locale.US).replaceAll("[\\s\\p{Punct}《》〈〉「」『』]","");}
  static ArrayList<Item> filter(List<Item> items,String words){ArrayList<Item> out=new ArrayList<>();String q=normal(words);for(Item item:items)if(q.isEmpty()||normal(item.title).contains(q))out.add(item);return out;}
- static String get(String url)throws Exception{
+ static String get(String url)throws Exception{return read(url,null,0);}
+ static String getMedia(String url,String[] resolved)throws Exception{return read(url,resolved,0);}
+
+ static String read(String url,String[] resolved,int hops)throws Exception{
+  boolean media=resolved!=null;
+  if(media){
+   if(hops>4||!SiteCatalog.publicMedia(url))throw new IOException("播放清单跳转地址无效或跳转过多");
+   for(InetAddress address:InetAddress.getAllByName(new URI(url).getHost())){
+    if(address.isAnyLocalAddress()||address.isLoopbackAddress()||address.isSiteLocalAddress()||
+       address.isLinkLocalAddress()||address.isMulticastAddress()||
+       (address instanceof Inet6Address&&(address.getAddress()[0]&0xfe)==0xfc))
+     throw new IOException("播放清单指向本地网络");
+   }
+  }
   HttpURLConnection c=VodTls.open(new URL(url));c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent",UA);c.setRequestProperty("Accept","*/*");
-  try{int status=c.getResponseCode();if(status!=200)throw new IOException("片库 HTTP "+status);
+    try{
+   if(media)c.setInstanceFollowRedirects(false);
+   int status=c.getResponseCode();
+   if(media&&(status==301||status==302||status==303||status==307||status==308)){
+    String location=c.getHeaderField("Location");
+    if(location==null)throw new IOException("播放清单缺少跳转地址");
+    String target=new URI(url).resolve(location).toString();
+    c.disconnect();
+    return read(target,resolved,hops+1);
+   }
+   if(media)resolved[0]=url;
+   if(media&&status==403)throw new IOException("媒体服务器拒绝访问（403）");
+   if(status!=200)throw new IOException((media?"播放清单":"片库")+" HTTP "+status);
    try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
     byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>6*1024*1024)throw new IOException("片库响应过大");}return out.toString("UTF-8");}
   }finally{c.disconnect();}
