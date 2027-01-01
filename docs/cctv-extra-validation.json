@@ -1,0 +1,498 @@
+[
+  {
+    "channel": "CCTV-10 科教",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.6260231Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793142090",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.1124187Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793142096",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.9083693Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793142101",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-12 社会与法",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.6644977Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141863",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.1629737Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141868",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.9309976Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141874",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-13 新闻",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.7367358Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141458",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.1740432Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141463",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.9467531Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141469",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-14 少儿",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.7597405Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793137502",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.2881334Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793137507",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:39.0959848Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793137513",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-15 音乐",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.7802110Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141608",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.3426085Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141613",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:39.1204507Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141618",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-2 财经",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.4519495Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141086",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:43.8533768Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141091",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.6519513Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141097",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-3 综艺",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.4671825Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793142103",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:43.8710756Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793142109",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.6661728Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793142114",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-7 国防军事",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.5167297Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140611",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:43.8863267Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140616",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.6782970Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140621",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-8 电视剧",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.5728858Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140769",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.0401460Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140774",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.8759556Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140779",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV-9 纪录",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.5906417Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140515",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:44.0978848Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140521",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.8883315Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140526",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV11",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.2456706Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140441",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:43.0230026Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140447",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.1356789Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140452",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV17",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.4122962Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140468",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:43.8267405Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140473",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.6239964Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793140479",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV4",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.1265373Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141860",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:42.9678216Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141865",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.0617224Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141871",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV5",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.1350977Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793139263",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:42.9678216Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793139268",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.0617216Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793139273",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV5+",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.1536634Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141728",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:42.9685395Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141733",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.0880009Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141739",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "channel": "CCTV6",
+    "url": "http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T02:11:51.2243798Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141908",
+        "segmentGet": null,
+        "tsHeader": null
+      },
+      {
+        "checkedAt": "2027-01-01T02:12:42.9919509Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141913",
+        "segmentGet": 206,
+        "tsHeader": true
+      },
+      {
+        "checkedAt": "2027-01-01T02:13:38.1087981Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1793141919",
+        "segmentGet": 206,
+        "tsHeader": true
+      }
+    ],
+    "newSegmentEachRound": true
+  }
+]

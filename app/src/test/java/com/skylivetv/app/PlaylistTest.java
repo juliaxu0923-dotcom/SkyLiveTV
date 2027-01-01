@@ -4,6 +4,17 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class PlaylistTest {
+ @Test public void extraCctvCandidatesAreUniqueAndDoNotReplaceChannelOne() throws Exception {
+  String data=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/assets/cctv-extra.m3u")),java.nio.charset.StandardCharsets.UTF_8);
+  java.util.HashSet<String> channels=new java.util.HashSet<>();
+  for(Playlist.Entry entry:Playlist.parse(data)){
+   assertFalse(Playlist.sameChannel(entry.name,"CCTV-1"));
+   assertTrue(channels.add(Playlist.key(entry.name)));
+   assertTrue(entry.url.startsWith("http://shangyan-livod-cdn.cmsrict.com/gitv_live/"));
+   assertFalse(entry.url.contains("?"));
+  }
+  assertTrue(channels.contains("CCTV2"));
+ }
  @Test public void cctvPriorityListExcludesChannelOneAndTemporaryTokens() throws Exception {
   String data=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/assets/cctv-priority.m3u")),java.nio.charset.StandardCharsets.UTF_8);
   java.util.HashSet<String> channels=new java.util.HashSet<>();

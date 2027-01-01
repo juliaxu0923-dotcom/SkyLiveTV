@@ -1,4 +1,4 @@
-param([string]$Round='round1',[string]$OutputPath=(Join-Path ([IO.Path]::GetTempPath()) ('skylivetv-probe-'+[guid]::NewGuid()+'.json')),[string]$PlaylistPath=(Join-Path $PSScriptRoot '../app/src/main/assets/recommended.m3u'))
+param([string]$Round='round1',[string]$OutputPath=(Join-Path ([IO.Path]::GetTempPath()) ('skylivetv-probe-'+[guid]::NewGuid()+'.json')),[string]$PlaylistPath=(Join-Path $PSScriptRoot '../app/src/main/assets/recommended.m3u'),[switch]$ProbeTsHeader)
 $targets=@()
 $lines=Get-Content -LiteralPath $PlaylistPath -Encoding utf8
 for($i=0;$i -lt $lines.Count-1;$i++){
@@ -25,6 +25,21 @@ $results=$targets | ForEach-Object -Parallel {
    $head=Invoke-WebRequest -Method Head -Uri $nextUrl -UseBasicParsing -TimeoutSec 8
    $result.segmentHead=[int]$head.StatusCode
    $result.segmentType=[string]$head.Headers['Content-Type']
+   if($using:ProbeTsHeader){
+    # Inspect only the four-byte transport header; never download media payload.
+    $client=[Net.Http.HttpClient]::new();$client.Timeout=[TimeSpan]::FromSeconds(8)
+    $request=[Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Get,$nextUrl)
+    $request.Headers.Range=[Net.Http.Headers.RangeHeaderValue]::new(0,3)
+    $response=$null;$stream=$null
+    try{
+     $response=$client.SendAsync($request,[Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+     $stream=$response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+     $bytes=New-Object byte[] 4;$count=0
+     while($count -lt 4){$n=$stream.Read($bytes,$count,4-$count);if($n -eq 0){break};$count+=$n}
+     $result.segmentGet=[int]$response.StatusCode
+     $result.tsHeader=($count -eq 4 -and $bytes[0] -eq 0x47)
+    }finally{if($stream){$stream.Dispose()};if($response){$response.Dispose()};$request.Dispose();$client.Dispose()}
+   }
    break
   }
  }catch{$result.error=$_.Exception.Message}
