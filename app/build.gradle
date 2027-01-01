@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.skylivetv.app'; compileSdk 35
- defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true; testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }
+ defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true; testInstrumentationRunner 'androidx.multidex.MultiDexTestRunner' }
  compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
  testOptions { unitTests.includeAndroidResources = true
   unitTests.all {
@@ -34,8 +34,9 @@ dependencies {
  testImplementation 'junit:junit:4.13.2'
  testImplementation 'org.json:json:20240303'
  testImplementation 'org.robolectric:robolectric:4.14.1'
- androidTestImplementation 'androidx.test:runner:1.5.2'
- androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+ androidTestImplementation 'androidx.multidex:multidex-instrumentation:2.0.0'
+ androidTestImplementation 'junit:junit:4.13.2'
+ androidTestCompileOnly files("${android.sdkDirectory}/platforms/android-35/optional/android.test.runner.jar")
  implementation 'com.google.android.exoplayer:exoplayer-core:2.18.7'
  implementation 'com.google.android.exoplayer:exoplayer-hls:2.18.7'
  implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.7'
