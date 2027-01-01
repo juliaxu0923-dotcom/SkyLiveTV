@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.skylivetv.app'; compileSdk 35
- defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 5; versionName '2.0.2'; multiDexEnabled true }
+ defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 6; versionName '2.0.3'; multiDexEnabled true }
  compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
  testOptions { unitTests.includeAndroidResources = true
   unitTests.all { systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2' }

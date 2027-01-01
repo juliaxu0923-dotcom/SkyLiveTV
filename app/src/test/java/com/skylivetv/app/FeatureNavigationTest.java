@@ -41,6 +41,13 @@ public class FeatureNavigationTest {
   vodController.setup().visible().windowFocusChanged(true);layout(vod);return vod;
  }
  @After public void cleanup(){if(vodController!=null)vodController.pause().stop().destroy();if(homeController!=null)homeController.pause().stop().destroy();shadowOf(Looper.getMainLooper()).idle();}
+ @Test public void freshInstallStartsWithQiyou(){VodActivity vod=vod(new Intent());assertTrue(vod.siteSource);assertNotNull(button(vod.getWindow().getDecorView(),"片库：奇优影院"));assertTrue(vod.getPreferences(0).getBoolean("qiyou_default_migrated",false));}
+ @Test public void upgradeOverridesOldDefaultOnceAndPreservesViewingData(){
+  android.content.SharedPreferences prefs=RuntimeEnvironment.getApplication().getSharedPreferences("VodActivity",0);prefs.edit().putBoolean("site_catalog",false).putString("watch_history","[]").putString("episode_210","210-1-172").putLong("resume_sample",123456).commit();VodActivity vod=vod(new Intent());assertTrue(vod.siteSource);assertTrue(prefs.getBoolean("site_catalog",false));assertEquals("[]",prefs.getString("watch_history","missing"));assertEquals("210-1-172",prefs.getString("episode_210",""));assertEquals(123456,prefs.getLong("resume_sample",0));
+ }
+ @Test public void manualChoiceAfterMigrationSurvivesLaterStartup(){
+  android.content.SharedPreferences prefs=RuntimeEnvironment.getApplication().getSharedPreferences("VodActivity",0);prefs.edit().putBoolean("qiyou_default_migrated",true).putBoolean("site_catalog",false).commit();VodActivity vod=vod(new Intent());assertFalse(vod.siteSource);assertNotNull(button(vod.getWindow().getDecorView(),"片库：央视"));prefs.edit().putBoolean("site_catalog",true).commit();assertTrue(vod.initialSite());prefs.edit().putBoolean("site_catalog",false).commit();assertFalse(vod.initialSite());
+ }
  @Test public void homeConfirmOpensVodExactlyOnceAndTheActivityStaysVisible(){
   HomeActivity home=home();Button open=button(home.getWindow().getDecorView(),"影视资源");assertNotNull(open);open.requestFocus();long down=SystemClock.uptimeMillis();
   home.dispatchKeyEvent(new KeyEvent(down,down,KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_DPAD_CENTER,0));home.dispatchKeyEvent(new KeyEvent(down,down+20,KeyEvent.ACTION_UP,KeyEvent.KEYCODE_DPAD_CENTER,0));shadowOf(Looper.getMainLooper()).idle();

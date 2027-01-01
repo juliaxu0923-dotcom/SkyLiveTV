@@ -38,7 +38,8 @@ public final class VodActivity extends Activity {
  final Runnable poll=()->{if(!closed&&(screen==BROWSE||screen==DETAIL)){if(screen==BROWSE&&(category<2||category>=5&&category<=7)&&(search==null||!search.hasFocus()))loadBrowse(true);else if(screen==DETAIL&&selected!=null&&(selected.provider.startsWith("cctv")||selected.provider.equals("qiyou")))loadDetails(selected,true);}schedulePoll();};
  final Runnable hideBar=()->{if(screen==PLAYER&&playerBar!=null)playerBar.setVisibility(View.GONE);};
 
- @Override public void onCreate(Bundle state){super.onCreate(state);entryConfirm=new RemoteEntryGuard(SystemClock.uptimeMillis(),getIntent()==null?-1:getIntent().getLongExtra(RemoteEntryGuard.EXTRA_DOWN_TIME,-1));getWindow().addFlags(128);getWindow().getDecorView().setSystemUiVisibility(5894);siteSource=getPreferences(0).getBoolean("site_catalog",false);loadBrowse(true);schedulePoll();}
+ boolean initialSite(){android.content.SharedPreferences prefs=getPreferences(0);if(!prefs.getBoolean("qiyou_default_migrated",false))prefs.edit().putBoolean("site_catalog",true).putBoolean("qiyou_default_migrated",true).apply();return prefs.getBoolean("site_catalog",true);}
+ @Override public void onCreate(Bundle state){super.onCreate(state);entryConfirm=new RemoteEntryGuard(SystemClock.uptimeMillis(),getIntent()==null?-1:getIntent().getLongExtra(RemoteEntryGuard.EXTRA_DOWN_TIME,-1));getWindow().addFlags(128);getWindow().getDecorView().setSystemUiVisibility(5894);siteSource=initialSite();loadBrowse(true);schedulePoll();}
  int dp(int n){return TvUi.dp(this,n);}
  void schedulePoll(){handler.removeCallbacks(poll);if(!closed)handler.postDelayed(poll,300000);}
  void stopRequest(){generation++;if(request!=null)request.cancel(true);}
