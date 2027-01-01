@@ -5,6 +5,13 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class CctvCatalogTest {
+ @Test public void genresAndGlobalSearchUseMatchingRealCatalogs()throws Exception{
+  assertTrue(CctvCatalog.episodeEndpoint("动画片").contains("mode=2"));assertTrue(CctvCatalog.episodeEndpoint("电影").contains("mode=2"));assertTrue(CctvCatalog.episodeEndpoint("电视剧").contains("mode=0"));
+  String movie=new JSONObject().put("data",new JSONObject().put("list",new JSONArray().put(album("VIDAM","电影《守龙者》","电影","内地（大陆）")).put(album("VIDAE","北京电影节","电影","")).put(album("VIDAX","错误类别","动画片","中国")))).toString();
+  String anime=new JSONObject().put("data",new JSONObject().put("list",new JSONArray().put(album("VIDAA","《海底小纵队》","动画片","英国")))).toString();
+  CctvCatalog.Snapshot m=CctvCatalog.parseAlbums(movie,"电影"),a=CctvCatalog.parseAlbums(anime,"动画片");assertEquals(1,m.items.size());assertEquals("电影",m.items.get(0).mediaType);assertEquals(1,a.items.size());assertEquals("动画片",a.items.get(0).mediaType);
+  assertEquals(2,CctvCatalog.searchAcross("",m,a,m).size());assertEquals(1,CctvCatalog.searchAcross("海底",m,a).size());assertTrue(CctvCatalog.searchAcross("不存在",m,a).isEmpty());
+ }
  JSONObject album(String id,String title,String category,String area)throws Exception{return new JSONObject().put("id",id).put("title",title).put("fc",category).put("area",area).put("count","34").put("url","https://tv.cctv.com/2026/12/14/"+id+".shtml");}
  @Test public void nativeSearchUsesEntireDeduplicatedDramaCatalog()throws Exception{
   JSONArray list=new JSONArray().put(album("VIDA1","《家在澳门》","电视剧","内地（大陆）")).put(album("VIDA1","《家在澳门》","电视剧","内地（大陆）")).put(album("VIDA2","动画","动画片","内地（大陆）")).put(album("VIDA3","Foreign drama","电视剧","美国"));

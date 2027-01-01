@@ -16,7 +16,7 @@ final class VodCatalog {
  static final class Stream {final String url,label,mime;final int score;Stream(String u,String l,String m,int s){url=u;label=l;mime=m;score=s;}}
  static final class Item {
   String provider,id,title,description="",year="",license="",licenseUrl="",author="",page="",poster="",albumId="",published="",access="";
-  int declaredCount;boolean nonVip;
+  String mediaType="";int declaredCount;boolean nonVip;
   final ArrayList<Stream> streams=new ArrayList<>();
   Item(String p,String i,String t){provider=p;id=i;title=t;}
  }

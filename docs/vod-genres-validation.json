@@ -1,0 +1,40 @@
+{
+    "scope":  "Official metadata only; no media playback or audio downloaded",
+    "checked_at":  "2027-01-01T05:19:14.1898748+00:00",
+    "genres":  [
+                   {
+                       "album":  "VIDAinF1Bj5YfVL1gzMpmmor260313",
+                       "episode":  "电影《守龙者》",
+                       "vip_flag":  "0",
+                       "public":  "1",
+                       "protected":  "0",
+                       "guid":  "e4bfe29100084d8e8eec0bad3a542501",
+                       "kind":  "电影",
+                       "sample":  "《守龙者》",
+                       "officialPage":  "https://tv.cctv.com/2026/02/21/VIDEB6aUJHmakj4XjkR5DdXb260221.shtml",
+                       "episodes":  1,
+                       "total":  505,
+                       "hlsPresent":  true,
+                       "received":  505,
+                       "play":  "1",
+                       "preview":  "0"
+                   },
+                   {
+                       "album":  "VIDAF8qQxRcPbHNvSX54v6xu261231",
+                       "episode":  "《海底小纵队11》 第1集 海底小纵队与北极闪电（上）",
+                       "vip_flag":  "0",
+                       "public":  "1",
+                       "protected":  "0",
+                       "guid":  "5b45535d6ab8450da306f20ca626f872",
+                       "kind":  "动画片",
+                       "sample":  "《海底小纵队》（第十一季）",
+                       "officialPage":  "https://tv.cctv.com/2026/12/25/VIDEP27CHl5NtoRbjRKVZTOT261225.shtml",
+                       "episodes":  26,
+                       "total":  1206,
+                       "hlsPresent":  true,
+                       "received":  1206,
+                       "play":  "1",
+                       "preview":  "0"
+                   }
+               ]
+}
