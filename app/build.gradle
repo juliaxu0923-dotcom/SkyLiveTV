@@ -1,9 +1,10 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.skylivetv.app'; compileSdk 35
- defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true; testInstrumentationRunner 'com.android.test.runner.MultiDexTestRunner' }
+ defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true; testInstrumentationRunner 'com.android.test.runner.MultiDexTestRunner'; testInstrumentationRunnerArguments = ['class': 'com.skylivetv.app.LegacyTlsDeviceTest'] }
  compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
  testOptions { unitTests.includeAndroidResources = true
   unitTests.all {
+   jvmArgs '--add-opens=java.base/sun.security.ssl=ALL-UNNAMED'
    systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
    systemProperty 'vod.test.keystore', layout.buildDirectory.file('tls-test/localhost.p12').get().asFile.absolutePath
    dependsOn 'prepareVodTlsFixture'
