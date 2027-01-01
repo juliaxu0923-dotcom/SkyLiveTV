@@ -1,0 +1,226 @@
+[
+  {
+    "name": "东莞新闻综合",
+    "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.8472185Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "299794593",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.7681194Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "299794602",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:18.1201041Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "299794609",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "兰州新闻综合",
+    "url": "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.9091283Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "6662904",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.8252105Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "6662917",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:18.1599353Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "6662925",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "上虞经济文化",
+    "url": "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.4247605Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530030",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.2811671Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530037",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:17.4755413Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530042",
+        "segmentType": "video/MP2T"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "上虞新商都",
+    "url": "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.5746731Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530030",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.4039967Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530037",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:17.6257183Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530042",
+        "segmentType": "video/MP2T"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "上虞新闻综合",
+    "url": "https://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.4086901Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530030",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.2660998Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530037",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:17.4641120Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391530043",
+        "segmentType": "video/MP2T"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "嵊州综合",
+    "url": "https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.6237016Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391949637",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.4637538Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391949644",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:17.6762608Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391949649",
+        "segmentType": "video/MP2T"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "萧山新闻综合",
+    "url": "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:42.6551657Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391526853",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:38.5456248Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391526859",
+        "segmentType": "video/MP2T"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:17.9410214Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "391526864",
+        "segmentType": "video/MP2T"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "兴隆综合",
+    "url": "https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:39:43.3559050Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "26247",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:40:39.2669921Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "26252",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:41:18.6508466Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "26257",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  }
+]
