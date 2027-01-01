@@ -79,4 +79,10 @@ public class FeatureNavigationTest {
   assertTrue("Poster grid must remain usable at 960x540dp",vod.grid.getHeight()>=vod.dp(180));assertTrue(vod.grid.getChildCount()>0);
   Bitmap screenshot=Bitmap.createBitmap(1920,1080,Bitmap.Config.ARGB_8888);vod.getWindow().getDecorView().draw(new android.graphics.Canvas(screenshot));java.io.File output=new java.io.File("build/reports/tests/vod-television.png");output.getParentFile().mkdirs();try(java.io.FileOutputStream out=new java.io.FileOutputStream(output)){assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG,100,out));}screenshot.recycle();
  }
+ @Test public void userSiteBrowseEpisodesAndWebReturnKeepTheCorrectLayer()throws Exception{
+  VodActivity vod=vod(new Intent());vod.siteSource=true;vod.selectCategory(5);assertNotNull(button(vod.getWindow().getDecorView(),"原站搜索"));SiteCatalog.Page saved=vod.savedSite(SiteCatalogTest.MOVIES);assertNotNull(saved);vod.renderSite(saved,0,"缓存验证","site-test");assertTrue(vod.items.size()>20);assertFalse(vod.isFinishing());
+  vod.mergeSite(saved);vod.search.setText("乐土");vod.runSearch();assertEquals(7,vod.category);assertTrue(CctvCatalog.filter(vod.siteTitles(),"乐土").size()>0);
+  vod.loadDetails(SiteCatalogTest.album(),false);vod.episodes=SiteCatalog.parseEpisodes(SiteCatalogTest.EPISODES,vod.selected);vod.showDetails("原站选集测试");vod.episodeIndex=1;assertEquals(0,vod.siteSibling(-1));assertEquals(-1,vod.siteSibling(1));vod.playEpisode(0);assertEquals(VodActivity.WEB,vod.screen);assertNull(vod.player);assertEquals(SiteCatalog.ORIGIN+"/vodplay/210-1-1.html",shadowOf(vod.web).getLastLoadedUrl());assertEquals(1,vod.history().size());vod.onBackPressed();assertEquals(VodActivity.DETAIL,vod.screen);vod.onBackPressed();assertEquals(VodActivity.BROWSE,vod.screen);
+  vod.showOfficialWeb(SiteCatalog.search("仙逆"));assertEquals(VodActivity.WEB,vod.screen);vod.onBackPressed();assertEquals(VodActivity.BROWSE,vod.screen);assertFalse(vod.isFinishing());
+ }
 }

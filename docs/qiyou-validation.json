@@ -1,0 +1,103 @@
+{
+    "search":  {
+                   "status":  200,
+                   "bypassed":  false,
+                   "browserVerificationRequired":  true
+               },
+    "scope":  "Public catalog HTML GET; sample watching page HEAD only; no player scripts or media extracted",
+    "pages":  [
+                  {
+                      "status":  200,
+                      "url":  "https://m.hdhjgc.cn/",
+                      "first":  [
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/120746.html",
+                                        "title":  "三国第一部：争洛阳"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/120813.html",
+                                        "title":  "偏爱之恋2"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/120906.html",
+                                        "title":  "后会友期"
+                                    }
+                                ],
+                      "items":  65,
+                      "next":  ""
+                  },
+                  {
+                      "status":  200,
+                      "url":  "https://m.hdhjgc.cn/vodtype/1.html",
+                      "first":  [
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/123352.html",
+                                        "title":  "乐土之狱"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/123350.html",
+                                        "title":  "狂坠：波音大调查2"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/123349.html",
+                                        "title":  "猫鼬"
+                                    }
+                                ],
+                      "items":  42,
+                      "next":  "https://m.hdhjgc.cn/vodtype/1-2.html"
+                  },
+                  {
+                      "status":  200,
+                      "url":  "https://m.hdhjgc.cn/vodtype/2.html",
+                      "first":  [
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/123221.html",
+                                        "title":  "渡君成凰"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/123220.html",
+                                        "title":  "山村怪谈"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/123320.html",
+                                        "title":  "我们生活在南京"
+                                    }
+                                ],
+                      "items":  42,
+                      "next":  "https://m.hdhjgc.cn/vodtype/2-2.html"
+                  },
+                  {
+                      "status":  200,
+                      "url":  "https://m.hdhjgc.cn/vodtype/4.html",
+                      "first":  [
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/120746.html",
+                                        "title":  "三国第一部：争洛阳"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/50472.html",
+                                        "title":  "凹凸世界·新生"
+                                    },
+                                    {
+                                        "page":  "https://m.hdhjgc.cn/voddetail/122572.html",
+                                        "title":  "镇魂街第五季"
+                                    }
+                                ],
+                      "items":  42,
+                      "next":  "https://m.hdhjgc.cn/vodtype/4-2.html"
+                  }
+              ],
+    "anime":  {
+                  "detailStatus":  200,
+                  "title":  "仙逆",
+                  "watchingPages":  346
+              },
+    "checked_at":  "2027-01-01T05:48:17.6382201+00:00",
+    "movie":  {
+                  "detailStatus":  200,
+                  "title":  "乐土之狱",
+                  "watchingPages":  1,
+                  "watchPage":  "https://m.hdhjgc.cn/vodplay/123352-1-1.html",
+                  "watchHead":  200
+              }
+}
