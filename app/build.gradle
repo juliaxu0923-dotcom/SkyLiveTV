@@ -1,10 +1,20 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.skylivetv.app'; compileSdk 35
- defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 7; versionName '2.1'; multiDexEnabled true }
+ defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true }
  compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
  testOptions { unitTests.includeAndroidResources = true
-  unitTests.all { systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2' }
+  unitTests.all {
+   systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
+   systemProperty 'vod.test.keystore', layout.buildDirectory.file('tls-test/localhost.p12').get().asFile.absolutePath
+   dependsOn 'prepareVodTlsFixture'
+  }
  }
+}
+tasks.register('prepareVodTlsFixture', Exec) {
+ def store = layout.buildDirectory.file('tls-test/localhost.p12').get().asFile
+ onlyIf { !store.exists() }
+ doFirst { store.parentFile.mkdirs() }
+ commandLine "${System.getProperty('java.home')}/bin/keytool", '-genkeypair', '-alias', 'localhost', '-keyalg', 'RSA', '-keysize', '2048', '-sigalg', 'SHA256withRSA', '-storetype', 'PKCS12', '-keystore', store.absolutePath, '-storepass', 'local-test-only', '-keypass', 'local-test-only', '-dname', 'CN=localhost', '-ext', 'SAN=dns:localhost', '-validity', '30', '-noprompt'
 }
 afterEvaluate {
  tasks.register('verifyNativeVod', JavaExec) {
@@ -14,6 +24,7 @@ afterEvaluate {
  }
 }
 dependencies {
+ implementation 'org.conscrypt:conscrypt-android:2.5.3'
  coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
  implementation 'org.jsoup:jsoup:1.24.1'
  implementation 'androidx.multidex:multidex:2.0.1'

@@ -23,7 +23,7 @@ final class VodCatalog {
  static String normal(String s){return s.toLowerCase(Locale.US).replaceAll("[\\s\\p{Punct}《》〈〉「」『』]","");}
  static ArrayList<Item> filter(List<Item> items,String words){ArrayList<Item> out=new ArrayList<>();String q=normal(words);for(Item item:items)if(q.isEmpty()||normal(item.title).contains(q))out.add(item);return out;}
  static String get(String url)throws Exception{
-  HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent",UA);c.setRequestProperty("Accept","*/*");
+  HttpURLConnection c=VodTls.open(new URL(url));c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent",UA);c.setRequestProperty("Accept","*/*");
   try{int status=c.getResponseCode();if(status!=200)throw new IOException("片库 HTTP "+status);
    try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
     byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>6*1024*1024)throw new IOException("片库响应过大");}return out.toString("UTF-8");}
