@@ -5,6 +5,14 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class SourceSelectionTest {
+ @Test public void cctv13SourceThreeIdentitySurvivesAppendedCatalogResults(){
+  String stable="http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8";
+  List<String> backups=new ArrayList<>(Arrays.asList("old-operator",stable,"other"));
+  assertEquals(2,SourceSelection.indexOf("primary",backups,stable)); // UI source 3.
+  backups.add("late-catalog-result");
+  SourceSelection.restore("primary",backups,stable);
+  assertEquals(2,SourceSelection.indexOf("primary",backups,stable));
+ }
  @Test public void successfulLocalPlaybackWinsOverNewCatalogCandidate(){
   assertEquals(1,SourceSelection.preferred("CCTV-2","old",Arrays.asList("working",SourceSelection.CCTV1_CONFIRMED),"","working"));
  }
