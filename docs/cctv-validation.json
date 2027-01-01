@@ -1,0 +1,170 @@
+[
+  {
+    "name": "CCTV-10",
+    "url": "http://74.91.26.218:82/live/cctv10hd.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:52:20.9214647Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15580",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:53:31.4229699Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15588",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:54:33.3306291Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15594",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "CCTV-13",
+    "url": "http://74.91.26.218:82/live/cctv13hd.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:52:20.9385693Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15581",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:53:31.4296931Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15588",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:54:33.3738284Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15595",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "CCTV-17",
+    "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:52:20.9495791Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "16633",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:53:31.4507246Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "16639",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:54:33.4041363Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "16645",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "CCTV-2",
+    "url": "http://74.91.26.218:82/live/cctv2hd.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:52:25.9342199Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1826",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:53:31.4733901Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1832",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:54:33.4385009Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "1838",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "CCTV-4",
+    "url": "http://74.91.26.218:82/live/cctv4hd.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:52:27.3684924Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15582",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:53:31.4951736Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15589",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:54:33.4695307Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "15595",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  },
+  {
+    "name": "CCTV-7",
+    "url": "http://74.91.26.218:82/live/cctv7hd.m3u8",
+    "checks": [
+      {
+        "checkedAt": "2027-01-01T01:52:20.9089810Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "5449",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:53:33.2643974Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "5455",
+        "segmentType": "video/mp2t"
+      },
+      {
+        "checkedAt": "2027-01-01T01:54:35.0323975Z",
+        "manifest": 200,
+        "segmentHead": 200,
+        "mediaSequence": "5462",
+        "segmentType": "video/mp2t"
+      }
+    ],
+    "newSegmentEachRound": true
+  }
+]

@@ -1,6 +1,6 @@
-param([string]$Round='round1',[string]$OutputPath=(Join-Path ([IO.Path]::GetTempPath()) ('skylivetv-probe-'+[guid]::NewGuid()+'.json')))
+param([string]$Round='round1',[string]$OutputPath=(Join-Path ([IO.Path]::GetTempPath()) ('skylivetv-probe-'+[guid]::NewGuid()+'.json')),[string]$PlaylistPath=(Join-Path $PSScriptRoot '../app/src/main/assets/recommended.m3u'))
 $targets=@()
-$lines=Get-Content -LiteralPath (Join-Path $PSScriptRoot '../app/src/main/assets/recommended.m3u') -Encoding utf8
+$lines=Get-Content -LiteralPath $PlaylistPath -Encoding utf8
 for($i=0;$i -lt $lines.Count-1;$i++){
  if($lines[$i].StartsWith('#EXTINF:')){$targets+=@{Name=$lines[$i].Substring($lines[$i].IndexOf(',')+1);Url=$lines[$i+1]}}
 }
@@ -15,7 +15,9 @@ $results=$targets | ForEach-Object -Parallel {
    $result.manifest=[int]$r.StatusCode
    $next=($body -split "`n" | ForEach-Object {$_.Trim()} | Where-Object {$_ -and !$_.StartsWith('#')} | Select-Object -First 1)
    if(!$next){throw 'No media URI in manifest'}
-   $nextUrl=[uri]::new([uri]$url,$next).AbsoluteUri
+   # Relative segment/variant paths are relative to the final redirected manifest.
+   $baseUri=$r.BaseResponse.RequestMessage.RequestUri
+   $nextUrl=[uri]::new($baseUri,$next).AbsoluteUri
    if($body.Contains('#EXT-X-STREAM-INF')){$url=$nextUrl;continue}
    $result.mediaSequence=if($body -match '#EXT-X-MEDIA-SEQUENCE:(\d+)'){$Matches[1]}else{''}
    $result.segmentUri=$nextUrl

@@ -1,0 +1,14 @@
+#EXTM3U
+# Existing stable entrypoints only; redirect tokens are deliberately not stored.
+#EXTINF:-1,CCTV-10
+http://74.91.26.218:82/live/cctv10hd.m3u8
+#EXTINF:-1,CCTV-13
+http://74.91.26.218:82/live/cctv13hd.m3u8
+#EXTINF:-1,CCTV-17
+http://74.91.26.218:82/live/cctv17hd.m3u8
+#EXTINF:-1,CCTV-2
+http://74.91.26.218:82/live/cctv2hd.m3u8
+#EXTINF:-1,CCTV-4
+http://74.91.26.218:82/live/cctv4hd.m3u8
+#EXTINF:-1,CCTV-7
+http://74.91.26.218:82/live/cctv7hd.m3u8

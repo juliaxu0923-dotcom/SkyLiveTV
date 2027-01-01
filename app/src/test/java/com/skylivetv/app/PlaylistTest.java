@@ -4,6 +4,16 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class PlaylistTest {
+ @Test public void cctvPriorityListExcludesChannelOneAndTemporaryTokens() throws Exception {
+  String data=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/assets/cctv-priority.m3u")),java.nio.charset.StandardCharsets.UTF_8);
+  java.util.HashSet<String> channels=new java.util.HashSet<>();
+  for(Playlist.Entry entry:Playlist.parse(data)){
+   assertFalse("Must preserve CCTV-1 order",Playlist.sameChannel(entry.name,"CCTV-1"));
+   assertTrue(channels.add(Playlist.key(entry.name)));
+   assertFalse(entry.url.contains("?"));
+  }
+  assertEquals(new java.util.HashSet<>(java.util.Arrays.asList("CCTV2","CCTV4","CCTV7","CCTV10","CCTV13","CCTV17")),channels);
+ }
  @Test public void recommendedPlaylistHasUniqueChannelsAndNoTemporaryQueryTokens() throws Exception {
   String data=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/assets/recommended.m3u")),java.nio.charset.StandardCharsets.UTF_8);
   java.util.ArrayList<Playlist.Entry> entries=Playlist.parse(data);
