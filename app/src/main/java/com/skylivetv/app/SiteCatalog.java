@@ -16,7 +16,7 @@ final class SiteCatalog {
  static boolean allowed(String url){return url!=null&&url.startsWith("https://")&&!page(ORIGIN,url).isEmpty();}
  static String type(int category){return ORIGIN+"/vodtype/"+(category==5?1:category==6?4:2)+".html";}
  static String search(String words)throws Exception{return ORIGIN+"/vodsearch/-------------.html?wd="+VodCatalog.enc(words);}
- static boolean publicMedia(String url){try{URI u=new URI(url);String h=u.getHost();return "https".equalsIgnoreCase(u.getScheme())&&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)&&("setup.ffzy-ting.com".equals(h)||"play.modujx10.com".equals(h))&&u.getPath().endsWith(".m3u8");}catch(Exception e){return false;}}
+ static boolean publicMedia(String url){try{URI u=new URI(url);String h=u.getHost();return "https".equalsIgnoreCase(u.getScheme())&&u.getUserInfo()==null&&(u.getPort()==-1||u.getPort()==443)&&h!=null&&("setup.ffzy-ting.com".equals(h)||h.matches("play\\.modujx[0-9]+\\.com"))&&u.getPath().endsWith(".m3u8");}catch(Exception e){return false;}}
  static String parsePlayback(String html,String episodeId)throws Exception{
   for(Element script:Jsoup.parse(html).select("script:not([src])")){String text=script.data().trim();Matcher start=Pattern.compile("^var\\s+player_[A-Za-z0-9_]+\\s*=\\s*").matcher(text);if(!start.find())continue;
    JSONObject p=new JSONObject(text.substring(start.end()).replaceFirst(";\\s*$",""));if(p.optInt("encrypt",-1)!=0||p.optInt("points",-1)!=0||p.optInt("trysee",-1)!=0)throw new IOException("此线路未提供公开免费完整播放配置，请更换线路");
