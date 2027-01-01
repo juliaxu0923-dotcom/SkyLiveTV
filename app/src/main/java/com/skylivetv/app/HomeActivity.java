@@ -23,7 +23,7 @@ public final class HomeActivity extends Activity {
   TextView brand=TvUi.text(this,"牛BTV",38);root.addView(brand);TextView hint=TvUi.text(this,"选择想看的内容",22);hint.setPadding(0,TvUi.dp(this,8),0,TvUi.dp(this,32));root.addView(hint);
   LinearLayout choices=TvUi.row(this);
   Button live=TvUi.button(this,"电视直播\n实时频道 · 熟悉的选台与锁源");
-  Button vod=TvUi.button(this,"影视资源\n国产新剧 · 动态更新 · 官方选集");
+  Button vod=TvUi.button(this,"影视资源\n奇优影院 · 电影剧集 · 原生播放");
   for(Button button:new Button[]{live,vod}){button.setTextSize(26);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,TvUi.dp(this,190),1);p.setMargins(0,0,TvUi.dp(this,20),0);choices.addView(button,p);}
   live.setOnClickListener(v->openFeature(MainActivity.class));vod.setOnClickListener(v->openFeature(VodActivity.class));root.addView(choices);
   TextView keys=TvUi.text(this,"← → 选择    确定进入    返回退出",18);keys.setPadding(0,TvUi.dp(this,28),0,0);root.addView(keys);setContentView(root);live.requestFocus();

@@ -1,0 +1,39 @@
+{
+  "checked_at": "2027-01-01T06:29:14.8454081+00:00",
+  "samples": [
+    {
+      "tsSync": true,
+      "success": true,
+      "mediaHost": "setup.ffzy-ting.com",
+      "headerBytesRead": 4,
+      "title": "乐土之狱",
+      "publicConfig": true,
+      "episode": "123352-1-1",
+      "manifestLayers": 2,
+      "mediaGetStatus": 206
+    },
+    {
+      "tsSync": true,
+      "success": true,
+      "mediaHost": "setup.ffzy-ting.com",
+      "headerBytesRead": 4,
+      "title": "仙逆 第172集 线路一",
+      "publicConfig": true,
+      "episode": "210-1-172",
+      "manifestLayers": 2,
+      "mediaGetStatus": 206
+    },
+    {
+      "tsSync": true,
+      "success": true,
+      "mediaHost": "play.modujx10.com",
+      "headerBytesRead": 4,
+      "title": "仙逆 第1集 线路二",
+      "publicConfig": true,
+      "episode": "210-2-1",
+      "manifestLayers": 2,
+      "mediaGetStatus": 206
+    }
+  ],
+  "scope": "Public plain free config + HLS GET + first four transport header bytes only. No full media, keys, cookies, Referer overrides or DRM"
+}
