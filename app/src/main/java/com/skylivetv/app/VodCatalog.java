@@ -41,7 +41,7 @@ final class VodCatalog {
  static int episodeNumber(String title){Matcher m=Pattern.compile("(?i)(?:chapter|episode|ep\\.?|part)\\s*(\\d+)").matcher(title);return m.find()?Integer.parseInt(m.group(1)):Integer.MAX_VALUE;}
  static void orderStreams(List<Stream> streams){Collections.sort(streams,(a,b)->Integer.compare(b.score,a.score));}
  static String get(String url)throws Exception{
-  HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setRequestProperty("User-Agent",UA);c.setRequestProperty("Accept","application/json");
+  HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent",UA);c.setRequestProperty("Accept","application/json");
   try{int status=c.getResponseCode();if(status!=200)throw new IOException("片库 HTTP "+status);
    try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
     byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>6*1024*1024)throw new IOException("片库响应过大");}return out.toString("UTF-8");}

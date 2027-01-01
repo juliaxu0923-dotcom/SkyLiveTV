@@ -59,6 +59,7 @@ final class CctvCatalog {
    }));}
    for(Future<VodCatalog.Item> job:jobs){try{VodCatalog.Item item=job.get(25,TimeUnit.SECONDS);result.checked++;if(item!=null&&seen.add(item.id))result.page.items.add(item);}catch(ExecutionException|TimeoutException e){result.failed++;}}
   }finally{pool.shutdownNow();}
+  if(result.page.items.isEmpty()&&result.failed>0)throw new IOException("本页最新更新接口暂不可用，保留缓存供浏览");
   Collections.sort(result.page.items,(a,b)->b.published.compareTo(a.published));return result;
  }
  static ArrayList<VodCatalog.Stream> parsePlayback(String json,boolean nonVip)throws Exception{
