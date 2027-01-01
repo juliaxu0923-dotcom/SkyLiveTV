@@ -22,7 +22,7 @@ import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk={28,34},qualifiers="w960dp-h540dp-land-xhdpi-television")
+@Config(sdk={28,34},qualifiers="w960dp-h540dp-land-television-xhdpi")
 @LooperMode(LooperMode.Mode.PAUSED)
 public class FeatureNavigationTest {
  ActivityController<HomeActivity> homeController;ActivityController<VodActivity> vodController;
