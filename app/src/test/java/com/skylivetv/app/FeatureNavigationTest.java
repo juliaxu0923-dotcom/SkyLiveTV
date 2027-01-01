@@ -22,7 +22,7 @@ import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk={28,34},qualifiers="w960dp-h540dp-land-television")
+@Config(sdk={28,34},qualifiers="w960dp-h540dp-land-xhdpi-television")
 @LooperMode(LooperMode.Mode.PAUSED)
 public class FeatureNavigationTest {
  ActivityController<HomeActivity> homeController;ActivityController<VodActivity> vodController;
@@ -72,5 +72,11 @@ public class FeatureNavigationTest {
   CctvCatalog.Snapshot animation=vod.savedCatalog("动画片");assertNotNull(animation);assertTrue(CctvCatalog.filter(animation.items,"海底").size()>0);
   vod.selected=animation.items.get(0);vod.rememberTitle();vod.rememberTitle();assertEquals(1,vod.history().size());assertEquals(vod.selected.id,vod.history().get(0).id);
   vod.selectCategory(8);assertEquals(VodActivity.BROWSE,vod.screen);assertFalse(vod.isFinishing());
+ }
+ @Test @Config(sdk=34) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+ public void populatedTvLayoutHasVisiblePosterAreaAndCanBeRendered()throws Exception{
+  VodActivity vod=vod(new Intent());CctvCatalog.Snapshot data=vod.savedCatalog("电视剧");assertNotNull(data);vod.render(vod.albumPage(data,"",0),"电视剧 · 国产新剧与热播剧 · 真实目录快照","screenshot");layout(vod);
+  assertTrue("Poster grid must remain usable at 960x540dp",vod.grid.getHeight()>=vod.dp(180));assertTrue(vod.grid.getChildCount()>0);
+  Bitmap screenshot=Bitmap.createBitmap(1920,1080,Bitmap.Config.ARGB_8888);vod.getWindow().getDecorView().draw(new android.graphics.Canvas(screenshot));java.io.File output=new java.io.File("build/reports/tests/vod-television.png");output.getParentFile().mkdirs();try(java.io.FileOutputStream out=new java.io.FileOutputStream(output)){assertTrue(screenshot.compress(Bitmap.CompressFormat.PNG,100,out));}screenshot.recycle();
  }
 }
