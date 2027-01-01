@@ -20,7 +20,7 @@ final class SourceSelection {
   backups.add(url);return backups.size();
  }
  static boolean canLock(boolean firstFrame,boolean foreground,boolean playing,long advancedMs){
-  return firstFrame&&foreground&&playing&&advancedMs>=1500;
+  return firstFrame&&foreground&&playing&&advancedMs>=1500&&advancedMs<=60000;
  }
  static boolean canDiscover(String primary,List<String> backups,String locked,Set<String> failed,boolean playing){
   return !playing&&(locked.isEmpty()||indexOf(primary,backups,locked)<0||failed.contains(locked));

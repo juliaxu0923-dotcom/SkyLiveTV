@@ -37,6 +37,8 @@ public class SourceSelectionTest {
   assertFalse(SourceSelection.canLock(true,false,true,3000));
   assertFalse(SourceSelection.canLock(true,true,false,3000));
   assertFalse(SourceSelection.canLock(true,true,true,1499));
+  assertFalse(SourceSelection.canLock(true,true,true,-10000));
+  assertFalse(SourceSelection.canLock(true,true,true,120000));
  }
  @Test public void catalogLookupWaitsForConfirmedLockFailureAndNeverRunsWhilePlaying(){
   List<String> backups=Arrays.asList("locked");Set<String> failed=new HashSet<>();
