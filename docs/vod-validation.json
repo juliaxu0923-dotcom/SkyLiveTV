@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2027-01-01T04:25:33.1190884+00:00",
+  "officialTotal": 1169,
+  "received": 1169,
+  "uniqueIds": 1169,
+  "searchExample": [
+    {
+      "title": "《家在澳门》",
+      "id": "VIDA2N6qHwUTZVsQjVCXA6BR261214",
+      "count": "34"
+    }
+  ],
+  "dramas": [
+    {
+      "title": "《家在澳门》",
+      "albumId": "VIDA2N6qHwUTZVsQjVCXA6BR261214",
+      "declared": "34",
+      "page": "https://tv.cctv.com/2026/12/14/VIDA2N6qHwUTZVsQjVCXA6BR261214.shtml",
+      "available": 15,
+      "latest": "《家在澳门》 第15集",
+      "latestPublished": "2026-12-29 22:30:07",
+      "episodePage": "https://tv.cctv.com/2026/12/29/VIDEcBK6gRp56ZyB7SUe9Qz3261229.shtml",
+      "nonVip": true,
+      "publicPlaybackAllowed": true,
+      "manifestStatus": 200,
+      "mediaHost": "hls.cntv.lxdns.com",
+      "mediaHead": 200,
+      "mediaType": "video/MP2T"
+    },
+    {
+      "title": "《爱在山海间》",
+      "albumId": "VIDAMniIPhrsBrSROetQt5RF260928",
+      "declared": "20",
+      "page": "https://tv.cctv.com/2026/09/28/VIDAMniIPhrsBrSROetQt5RF260928.shtml",
+      "available": 20,
+      "latest": "《爱在山海间》 第20集（大结局）",
+      "latestPublished": "2026-10-26 14:49:04",
+      "episodePage": "https://tv.cctv.com/2026/10/26/VIDEHu6jb8aYBMGtywBN7ueI261026.shtml",
+      "nonVip": true,
+      "publicPlaybackAllowed": true,
+      "manifestStatus": 200,
+      "mediaHost": "newcntv.qcloudcdn.com",
+      "mediaHead": 200,
+      "mediaType": "video/MP2T"
+    },
+    {
+      "title": "《蒸蒸日上》",
+      "albumId": "VIDAjmJ7aTgfioo9JaXqzMVi260924",
+      "declared": "22",
+      "page": "https://tv.cctv.com/2026/09/24/VIDAjmJ7aTgfioo9JaXqzMVi260924.shtml",
+      "available": 22,
+      "latest": "《蒸蒸日上》 第22集（大结局）",
+      "latestPublished": "2026-11-23 17:47:03",
+      "episodePage": "https://tv.cctv.com/2026/11/23/VIDEfsK5RNGffAX9In0p2LF6261123.shtml",
+      "nonVip": true,
+      "publicPlaybackAllowed": true,
+      "manifestStatus": 200,
+      "mediaHost": "newcntv.qcloudcdn.com",
+      "mediaHead": 200,
+      "mediaType": "video/MP2T"
+    },
+    {
+      "title": "《征途》",
+      "albumId": "VIDAuFXzIgJy9ec7xyKUXZCx260924",
+      "declared": "28",
+      "page": "https://tv.cctv.com/2026/09/24/VIDAuFXzIgJy9ec7xyKUXZCx260924.shtml",
+      "available": 28,
+      "latest": "《征途》 第28集（大结局）",
+      "latestPublished": "2026-10-26 16:14:03",
+      "episodePage": "https://tv.cctv.com/2026/10/26/VIDE5UiE450RRx8Dr3gb7neD261026.shtml",
+      "nonVip": true,
+      "publicPlaybackAllowed": true,
+      "manifestStatus": 200,
+      "mediaHost": "newcntv.qcloudcdn.com",
+      "mediaHead": 200,
+      "mediaType": "video/MP2T"
+    }
+  ],
+  "secondaryCatalogs": [
+    {
+      "provider": "Commons Chinese",
+      "total": 127,
+      "sample": [
+        "File:龍門客棧 - Dragon Inn (1967).webm",
+        "File:毛主席第八次检阅文化革命大军.webm",
+        "File:1969年国庆.webm"
+      ]
+    },
+    {
+      "provider": "Commons serials",
+      "total": 93,
+      "sample": [
+        "File:Zorro's Black Whip, Chapter 11.ogv",
+        "File:Judex - Episode 09 - When the Child Appears (1916).webm",
+        "File:Robinson Crusoe of Clipper Island, Chapter 1.ogv"
+      ]
+    },
+    {
+      "provider": "Archive classics",
+      "total": 1047,
+      "sample": [
+        "Cleopatra",
+        "Deux Cent Milles Sous les Mers"
+      ]
+    },
+    {
+      "provider": "Archive sample",
+      "id": "abraham_lincoln",
+      "license": "http://creativecommons.org/licenses/publicdomain/",
+      "mediaHead": 200,
+      "type": "video/mp4"
+    }
+  ],
+  "mediaPayloadDownloaded": false,
+  "notes": "Metadata, manifest and HTTP HEAD only; no full media decoding or television playback verification."
+}
