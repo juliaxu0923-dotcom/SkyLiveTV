@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.skylivetv.app'; compileSdk 35
- defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true; testInstrumentationRunner 'androidx.multidex.MultiDexTestRunner' }
+ defaultConfig { applicationId 'com.skylivetv.app'; minSdk 19; targetSdk 32; versionCode 8; versionName '2.1.1'; multiDexEnabled true; testInstrumentationRunner 'com.android.test.runner.MultiDexTestRunner' }
  compileOptions { coreLibraryDesugaringEnabled true; sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
  testOptions { unitTests.includeAndroidResources = true
   unitTests.all {
