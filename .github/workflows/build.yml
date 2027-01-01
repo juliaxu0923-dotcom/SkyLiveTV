@@ -37,6 +37,7 @@ jobs:
           with zipfile.ZipFile('app/build/outputs/apk/debug/app-debug.apk') as apk:
               entries = set(apk.namelist())
               assert 'com/skylivetv/app/isrg-root-x1.pem' in entries
+              assert 'com/skylivetv/app/sectigo-root-r46.pem' in entries
               for abi in ('armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'):
                   assert f'lib/{abi}/libconscrypt_jni.so' in entries, abi
           print('Two-entry home activity is the APK launcher')

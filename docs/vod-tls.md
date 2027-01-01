@@ -6,7 +6,7 @@
 
 不安装全局安全 Provider，不设置全局默认 SSL 工厂，不修改 MainActivity 或直播网络栈。只启用 TLS 1.2/1.3，保持引擎默认现代密码套件和 HttpsURLConnection 默认域名校验。ExoPlayer 2.18.7 的包内 openConnection 钩子以薄适配类调用同一工厂，复用其 Range、重定向、超时与数据读取逻辑；升级 ExoPlayer 时需重新验证此固定版本扩展点。
 
-旧系统可能缺 ISRG Root X1，因此仅给旧版影视连接的信任管理器补充 CA 官方根证书；先尝试系统信任，失败后只尝试该公共 CA 的正常完整链验证。官方文件 https://letsencrypt.org/certs/isrgrootx1.pem 的 DER SHA-256 固定为 96BCEC06264976F37460779ACF28C5A7CFE8A3C0AAE11A8FFCEE05C0BDDF08C6，构建资源与运行时均可验证指纹。不是信任站点自签证书、不信任所有证书、不关闭域名/时间校验；该根不写入设备系统证书库。
+旧系统可能缺当前链所需公共根，因此仅给旧版影视连接的信任管理器补充实际链上的两张 CA 官方根证书；先尝试系统信任，失败后只尝试这两个公共 CA 的正常完整链验证。官方文件 https://letsencrypt.org/certs/isrgrootx1.pem 的 DER SHA-256 固定为 96BCEC06264976F37460779ACF28C5A7CFE8A3C0AAE11A8FFCEE05C0BDDF08C6。实际另一媒体主机链使用 Sectigo Root R46，官方 https://secure.sectigo.com/products/download/cacert/SectigoPublicServerAuthenticationRootR46.crt 的 DER SHA-256 为 7BB647A62AEEAC88BF257AA522D01FFEA395E0AB45C73F93F65654EC38F25A06，另与当前系统验证成功的链根比较一致。构建资源与运行时均验证指纹。不是信任站点自签证书、不信任所有证书、不关闭域名/时间校验；这些根不写入设备系统证书库。
 
 回归新增本机 TLS 1.2 专用测试服务器：受信任测试证书可正常握手，未知自签证书必须拒绝，证书受信任但域名错误仍必须拒绝；并检查全局工厂、域名校验器和 Provider 顺序未改变。测试 CA/私钥只在 build/tls-test 中生成，不放入 APK。另检查真实 ExoPlayer 连接钩子使用同一工厂，APK 包含四种 ABI 的安全连接原生库与固定公共根证书。
 
