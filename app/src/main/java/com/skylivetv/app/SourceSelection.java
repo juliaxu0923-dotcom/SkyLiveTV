@@ -9,10 +9,26 @@ final class SourceSelection {
   if(primary.equals(url))return 0;
   int index=backups.indexOf(url);return index<0?-1:index+1;
  }
+ static int restore(String primary,List<String> backups,String url){
+  if(url==null||url.isEmpty())return -1;
+  try{
+   java.net.URI uri=new java.net.URI(url);
+   if(!("http".equalsIgnoreCase(uri.getScheme())||"https".equalsIgnoreCase(uri.getScheme()))||uri.getHost()==null)return -1;
+  }catch(java.net.URISyntaxException e){return -1;}
+  int existing=indexOf(primary,backups,url);
+  if(existing>=0)return existing;
+  backups.add(url);return backups.size();
+ }
+ static boolean canLock(boolean firstFrame,boolean foreground,boolean playing,long advancedMs){
+  return firstFrame&&foreground&&playing&&advancedMs>=1500;
+ }
+ static boolean canDiscover(String primary,List<String> backups,String locked,Set<String> failed,boolean playing){
+  return !playing&&(locked.isEmpty()||indexOf(primary,backups,locked)<0||failed.contains(locked));
+ }
  static int preferred(String channel,String primary,List<String> backups,String manual,String successful){
   int index=indexOf(primary,backups,manual);if(index>=0)return index;
-  if(Playlist.key(channel).equals("CCTV1")){index=indexOf(primary,backups,CCTV1_CONFIRMED);if(index>=0)return index;}
   index=indexOf(primary,backups,successful);if(index>=0)return index;
+  if(Playlist.key(channel).equals("CCTV1")){index=indexOf(primary,backups,CCTV1_CONFIRMED);if(index>=0)return index;}
   if(Playlist.key(channel).startsWith("CCTV")){
    String prefix="http://shangyan-livod-cdn.cmsrict.com/gitv_live/";
    if(primary.startsWith(prefix))return 0;
